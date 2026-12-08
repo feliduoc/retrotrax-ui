@@ -1,3 +1,6 @@
+# !PROJECTO PAUSA DEBIDO A FALTA DE TIEMPO Y UNIVERSIDAD¡
+
+
 # Retro Trax
 <p align="center">
   <img width="396" height="333" alt="new retrotrax icon " src="https://github.com/user-attachments/assets/c4426dab-ddbe-41b5-a05f-b128fd541272" />
