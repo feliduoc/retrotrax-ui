@@ -23,11 +23,19 @@ public final class StartupManager {
 
     /** Ruta del .exe que está corriendo, o null si estamos en el IDE (ahí el proceso es java.exe). */
     private static String exePath() {
+        // Cuando la app está empaquetada con jpackage, esta propiedad apunta al launcher (.exe/.app)
+        String appPath = System.getProperty("jpackage.app-path");
+        if (isUsableExe(appPath)) return appPath;
+
         String cmd = ProcessHandle.current().info().command().orElse(null);
-        if (cmd == null) return null;
-        String lower = cmd.toLowerCase();
-        if (!lower.endsWith(".exe") || lower.endsWith("\\java.exe") || lower.endsWith("\\javaw.exe")) return null;
-        return cmd;
+        if (isUsableExe(cmd)) return cmd;
+        return null;
+    }
+
+    private static boolean isUsableExe(String path) {
+        if (path == null || path.isBlank()) return false;
+        String lower = path.toLowerCase();
+        return lower.endsWith(".exe") && !lower.endsWith("\\java.exe") && !lower.endsWith("\\javaw.exe");
     }
 
     /** true si estamos en Windows y corriendo desde el ejecutable (no desde IntelliJ). */

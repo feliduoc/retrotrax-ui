@@ -4,12 +4,7 @@ package cl.feliminish.settings;
 public class TraxSettings {
 
     public enum Corner {
-        TOP_LEFT("Arriba izquierda"), TOP_RIGHT("Arriba derecha"),
-        BOTTOM_LEFT("Abajo izquierda"), BOTTOM_RIGHT("Abajo derecha");
-
-        private final String label;
-        Corner(String label) { this.label = label; }
-        @Override public String toString() { return label; }
+        TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT
     }
 
     public String badgeText = "RT";          // texto dentro del círculo

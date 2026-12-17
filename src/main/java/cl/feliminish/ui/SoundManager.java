@@ -56,6 +56,9 @@ public final class SoundManager {
     public static void openFolder() {
         try {
             Files.createDirectories(DIR);
+            // Permite que los WAV agregados/reemplazados se detecten en el pr?ximo sonido
+            CLIPS.clear();
+            loaded = false;
             String os = System.getProperty("os.name", "").toLowerCase();
             String opener = os.contains("win") ? "explorer" : os.contains("mac") ? "open" : "xdg-open";
             new ProcessBuilder(opener, DIR.toString()).start();

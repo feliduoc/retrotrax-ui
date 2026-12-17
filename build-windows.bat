@@ -11,15 +11,17 @@ if %errorlevel%==0 (
   echo No encontre Maven en el PATH. Uso el jar que ya generaste desde IntelliJ.
 )
 
-if not exist target\ea-retrotrax-ui-1.1.jar (
-  echo Falta target\ea-retrotrax-ui-1.1.jar. Genera el jar primero desde IntelliJ: panel Maven, Lifecycle, clean y package.
+set JAR=
+for %%f in (target\ea-retrotrax-ui-*.jar) do set JAR=%%~nxf
+if "%JAR%"=="" (
+  echo Falta el jar en target\. Genera el jar primero: mvn clean package (o desde IntelliJ: panel Maven, Lifecycle, clean y package).
   goto :error
 )
 
 rmdir /s /q dist 2>nul
 rmdir /s /q build-input 2>nul
 mkdir build-input
-copy /y target\ea-retrotrax-ui-1.1.jar build-input\ >nul
+copy /y "target\%JAR%" build-input\ >nul
 
 rem Si hay un icon.ico junto a este archivo, se usa como icono del .exe
 set ICON=
@@ -28,7 +30,7 @@ if exist icon.ico set ICON=--icon icon.ico
 jpackage --type app-image ^
   --name RetroTrax ^
   --input build-input ^
-  --main-jar ea-retrotrax-ui-1.1.jar ^
+  --main-jar %JAR% ^
   --main-class cl.feliminish.Main ^
   --dest dist ^
   %ICON% ^

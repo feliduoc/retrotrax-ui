@@ -260,11 +260,19 @@ public class SettingsWindow {
 
         // ── Pie con los botones principales ──
         Node test = bracketButton("btn.test", () -> {
-            apply();
-            TraxNotification.show(new Song(I18n.t("test.title"), I18n.t("test.artist"), I18n.t("test.album")));
+            TraxSettings before = SettingsStore.copyOf(SettingsStore.get());
+            TraxSettings preview = SettingsStore.copyOf(before);
+            applyTo(preview);
+            preview.enabled = true; // PROBAR debe mostrar aunque las notificaciones est?n apagadas
+            SettingsStore.set(preview);
+            try {
+                TraxNotification.show(new Song(I18n.t("test.title"), I18n.t("test.artist"), I18n.t("test.album")));
+            } finally {
+                SettingsStore.set(before);
+            }
         });
         Node save = bracketButton("btn.save", () -> {
-            apply();
+            applyTo(SettingsStore.get());
             SettingsStore.save();
             if (StartupManager.isSupported() && !StartupManager.setEnabled(startup.isSelected())) {
                 status.setText(I18n.t("status.savedNoStartup"));
@@ -545,9 +553,8 @@ public class SettingsWindow {
         refreshDiscColor();
     }
 
-    /** Pasa lo que hay en pantalla al objeto de configuración (todavía sin guardar en disco). */
-    private void apply() {
-        TraxSettings s = SettingsStore.get();
+    /** Pasa lo que hay en pantalla al objeto de configuración indicado (no guarda en disco). */
+    private void applyTo(TraxSettings s) {
         s.badgeText = badge.getText().trim();
         s.tagText = tag.getText().trim();
         if (font.getValue() != null) s.fontFamily = font.getValue();

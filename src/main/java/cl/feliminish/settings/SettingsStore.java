@@ -17,6 +17,14 @@ public final class SettingsStore {
 
     public static TraxSettings get() { return current; }
 
+    public static void set(TraxSettings s) { if (s != null) current = s; }
+
+    /** Copia independiente (para previsualizar sin ensuciar la config guardada). */
+    public static TraxSettings copyOf(TraxSettings s) {
+        TraxSettings copy = GSON.fromJson(GSON.toJson(s), TraxSettings.class);
+        return copy != null ? copy : new TraxSettings();
+    }
+
     public static void load() {
         try {
             if (Files.exists(FILE)) {

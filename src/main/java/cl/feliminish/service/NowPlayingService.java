@@ -38,9 +38,13 @@ public class NowPlayingService {
     }
 
     private void process(TrackInfo info) {
-        if (info == null || info.title == null || info.title.isBlank()) return;
+        if (info == null || info.title == null || info.title.isBlank()) {
+            // Nada sonando: al volver a reproducir (o repetir la misma canción) debe notificar de nuevo
+            lastKey = "";
+            return;
+        }
 
-        String key = info.title + "|" + info.artist;
+        String key = info.title + "|" + info.artist + "|" + (info.album == null ? "" : info.album);
         if (key.equals(lastKey)) return; // misma canción de antes: no avisar
         lastKey = key;
 

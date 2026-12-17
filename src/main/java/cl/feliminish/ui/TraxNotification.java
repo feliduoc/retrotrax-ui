@@ -426,11 +426,24 @@ public class TraxNotification {
     }
 
     private static void place(Stage stage, TraxSettings.Corner corner, double w, double h) {
-        Rectangle2D b = Screen.getPrimary().getVisualBounds();
+        Rectangle2D b = targetScreen().getVisualBounds();
         boolean right = corner == TraxSettings.Corner.TOP_RIGHT || corner == TraxSettings.Corner.BOTTOM_RIGHT;
         boolean bottom = corner == TraxSettings.Corner.BOTTOM_LEFT || corner == TraxSettings.Corner.BOTTOM_RIGHT;
         stage.setX(right ? b.getMaxX() - w - MARGIN : b.getMinX() + MARGIN);
         stage.setY(bottom ? b.getMaxY() - h - MARGIN : b.getMinY() + MARGIN);
+    }
+
+    /** Pantalla donde está el cursor (multi-monitor); si no se puede detectar, la principal. */
+    private static Screen targetScreen() {
+        try {
+            java.awt.Point p = java.awt.MouseInfo.getPointerInfo().getLocation();
+            for (Screen s : Screen.getScreens()) {
+                if (s.getVisualBounds().contains(p.x, p.y)) return s;
+            }
+        } catch (Exception ignored) {
+            // Entornos sin AWT/mouse: usar pantalla principal
+        }
+        return Screen.getPrimary();
     }
 
     private static void fixSize(Region r, double w, double h) {

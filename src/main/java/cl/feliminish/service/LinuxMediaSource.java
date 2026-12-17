@@ -39,7 +39,8 @@ public class LinuxMediaSource implements MediaSource {
                     String line;
                     while (running && (line = reader.readLine()) != null) {
                         TrackInfo info = parse(line);
-                        if (info != null) onTrack.accept(info);
+                        // info null/blank => no está sonando (pausa/stop): señal vacía para permitir re-notificar al reanudar
+                        onTrack.accept(info != null ? info : new TrackInfo());
                     }
                 }
                 p.waitFor();
@@ -51,7 +52,8 @@ public class LinuxMediaSource implements MediaSource {
             } catch (InterruptedException e) {
                 return;
             }
-            // playerctl termina si no hay reproductores abiertos; se vuelve a intentar un rato después
+            // playerctl termina si no hay reproductores abiertos; señalamos vacío y reintentamos luego
+            onTrack.accept(new TrackInfo());
             sleep(3000);
         }
     }

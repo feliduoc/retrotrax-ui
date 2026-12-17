@@ -40,6 +40,8 @@ public class MacMediaSource implements MediaSource {
             onTrack.accept(info);
             return; // la primera app que esté sonando gana
         }
+        // Nada reproduciéndose: señal vacía para permitir re-notificar al reanudar
+        onTrack.accept(new TrackInfo());
     }
 
     // Un script por app: si una no está instalada, solo falla ese y seguimos con la otra

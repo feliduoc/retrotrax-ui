@@ -55,6 +55,7 @@ public class TraxApp extends Application {
         TrayIconManager.remove();
         SingleInstance.release();
         Platform.exit();
+        // AWT (bandeja del sistema) puede mantener hilos vivos: forzamos salida limpia del proceso
         System.exit(0);
     }
 }

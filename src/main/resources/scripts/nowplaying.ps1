@@ -19,7 +19,6 @@ while ($true) {
         $session = $manager.GetSessions() | Where-Object {
             $_.GetPlaybackInfo().PlaybackStatus -eq [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionPlaybackStatus]::Playing
         } | Select-Object -First 1
-        if (-not $session) { $session = $manager.GetSessions() | Select-Object -First 1 }
 
         if ($session) {
             $props = Await ($session.TryGetMediaPropertiesAsync()) ([Windows.Media.Control.GlobalSystemMediaTransportControlsSessionMediaProperties])
@@ -28,6 +27,14 @@ while ($true) {
                 artist = $props.Artist
                 album  = $props.AlbumTitle
                 app    = $session.SourceAppUserModelId
+            } | ConvertTo-Json -Compress
+        } else {
+            # Nada reproduciéndose: señal vacía para que la app pueda volver a notificar al reanudar
+            [PSCustomObject]@{
+                title  = ""
+                artist = ""
+                album  = ""
+                app    = ""
             } | ConvertTo-Json -Compress
         }
     } catch { }
