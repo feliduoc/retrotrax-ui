@@ -19,7 +19,7 @@ if "%JAR%"=="" (
   goto :error
 )
 
-rmdir /s /q dist 2>nul
+rmdir /s /q dist\RetroTrax 2>nul
 rmdir /s /q build-input 2>nul
 mkdir build-input
 copy /y "target\%JAR%" build-input\ >nul
