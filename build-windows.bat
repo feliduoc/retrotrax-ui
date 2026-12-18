@@ -14,7 +14,8 @@ if %errorlevel%==0 (
 set JAR=
 for %%f in (target\ea-retrotrax-ui-*.jar) do set JAR=%%~nxf
 if "%JAR%"=="" (
-  echo Falta el jar en target\. Genera el jar primero: mvn clean package (o desde IntelliJ: panel Maven, Lifecycle, clean y package).
+  echo Falta el jar en target. Genera el jar primero con: mvn clean package
+  echo O desde IntelliJ: panel Maven ^> Lifecycle ^> clean y package.
   goto :error
 )
 
