@@ -54,7 +54,10 @@ public final class StartupManager {
         if (!isWindows() || exe == null) return false;
         if (on) {
             String value = "\"" + exe + "\" " + BACKGROUND_ARG;
-            return run("reg", "add", KEY, "/v", NAME, "/t", "REG_SZ", "/d", value, "/f") == 0;
+            // PowerShell evita problemas de quoting al pasar comillas embebidas a reg.exe desde ProcessBuilder
+            String ps = "New-ItemProperty -LiteralPath 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' "
+                    + "-Name '" + NAME + "' -Value '" + value.replace("'", "''") + "' -PropertyType String -Force | Out-Null";
+            return run("powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", ps) == 0;
         }
         if (!isEnabled()) return true; // ya estaba apagado
         return run("reg", "delete", KEY, "/v", NAME, "/f") == 0;
